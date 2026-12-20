@@ -1,11 +1,12 @@
 #include <iostream>
 #include <set>
 using namespace std;
+#define int long long
 
 // 1 sec : 10^9 (Program Computation)
 // 1 sec : 10^8 (Algo Computation)
 
-int main() {
+int32_t main() {
   ios_base::sync_with_stdio(false);
   cin.tie(0);
   int t;
@@ -38,7 +39,8 @@ int main() {
           continue;
         }
         set<int>::iterator large = x.upper_bound(b);
-        set<int>::iterator small = --large;
+        auto alpha = large;
+        set<int>::iterator small = --alpha;
 
         sx.erase(sx.find(*large - *small));
         sx.insert(*large - b);
@@ -59,7 +61,8 @@ int main() {
         }
 
         set<int>::iterator large = y.upper_bound(b);
-        set<int>::iterator small = --large;
+        auto alpha = large;
+        set<int>::iterator small = --alpha;
 
         sy.erase(sy.find(*large - *small));
         sy.insert(*large - b);
